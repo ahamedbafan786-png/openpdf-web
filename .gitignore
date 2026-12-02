@@ -1,0 +1,22 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+venv314/
+.venv/
+backend/tmp_jobs/
+*.log
+
+# Frontend / Node
+node_modules/
+frontend/dist/
+dist/
+
+# Environment & IDE
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store

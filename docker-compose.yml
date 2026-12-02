@@ -1,0 +1,19 @@
+services:
+  openpdf-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openpdf-web
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      - OLLAMA_URL=${OLLAMA_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.2}
+    volumes:
+      - openpdf_jobs:/app/backend/tmp_jobs
+    restart: unless-stopped
+
+volumes:
+  openpdf_jobs:
